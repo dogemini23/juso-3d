@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1018">
+  <title>오사카 주소역 100걸음 · 十三駅前通 3D</title>
+  <meta name="description" content="한큐 주소역 동쪽 출구 광장에서 十三駅前通 아케이드와 淀川区第1557号線 골목까지, 약 100걸음(약 84m)을 걸어 다니는 Three.js 1인칭 3D 웹앱">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="오사카 주소역 3D 거리 장면"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- 상단 좌측: 구역 + 걸음 수 -->
+  <section class="hud hud-tl" id="hudInfo" aria-live="polite">
+    <div class="card zone-card">
+      <div class="zone-line"><span class="pulse-dot" id="zoneDot"></span><span id="zoneName">주소역 광장</span></div>
+      <div class="zone-jp" id="zoneJp">十三駅前広場</div>
+      <div class="steps"><span id="stepCount">0</span><span class="steps-total">/ 100 걸음</span></div>
+      <div class="bar"><i id="stepBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 상단 우측: 시간대 · 위치 · 시점 점프 -->
+  <nav class="hud hud-tr" aria-label="장면 조작">
+    <div class="card seg" id="timeSeg" role="group" aria-label="시간대 전환">
+      <button type="button" data-time="day" class="on" title="낮">☀ 낮</button>
+      <button type="button" data-time="sunset" title="노을">◐ 노을</button>
+      <button type="button" data-time="night" title="밤 네온">✦ 밤 네온</button>
+    </div>
+    <div class="tr-row">
+      <button type="button" class="card btn" id="homeBtn" title="출발점으로 돌아가기">⌂ 원래 위치로</button>
+    </div>
+    <div class="card jump" role="group" aria-label="시점 점프">
+      <span class="jump-label">시점 점프</span>
+      <button type="button" data-jump="plaza">광장</button>
+      <button type="button" data-jump="arcade">아케이드</button>
+      <button type="button" data-jump="gyukaku">규카쿠 골목</button>
+    </div>
+  </nav>
+
+  <!-- 하단 우측: 미니맵 -->
+  <aside class="hud hud-br" aria-label="미니맵">
+    <div class="minimap-card">
+      <canvas id="minimap" width="320" height="320" aria-hidden="true"></canvas>
+      <span class="mm-label">MAP</span>
+    </div>
+  </aside>
+
+  <!-- 모바일: 가상 조이스틱 -->
+  <div id="joystick" aria-hidden="true">
+    <div id="joyBase"><div id="joyKnob"></div></div>
+  </div>
+
+  <div id="hint" role="note"></div>
+  <div id="toast" role="status"></div>
+
+  <!-- 로딩 -->
+  <div id="loading">
+    <div class="load-box">
+      <div class="load-kicker">OSAKA · JUSO 十三</div>
+      <div class="load-title">주소역 100걸음</div>
+      <div class="load-sub">十三駅前通 ・ 淀川区第1557号線</div>
+      <div class="load-bar"><i></i></div>
+      <div class="load-note">거리 텍스처를 그리는 중…</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
